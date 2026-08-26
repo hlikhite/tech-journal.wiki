@@ -1,4 +1,4 @@
-# Tech Journal
+# Fall 2026
 [[SYS-255]]
 
 [[CSI-320]]
