@@ -6,9 +6,3 @@
 [[NET-215]]
 
 [[SEC-250]]
-
-# Spring 2027
-
-# Fall 2027
-
-# Spring 2028
