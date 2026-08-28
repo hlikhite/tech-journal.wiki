@@ -1,6 +1,6 @@
 # 8/28/26 Lab 01
 
-*fw01-hazel
+* fw01-hazel
 > fw01-hazel (10.0.17.105/24) connected from 0/0 to the upstream gateway (10.0.17.2/24).
 
 > fw01-hazel (10.0.5.2/24) connected from 0/1 to my LAN.
@@ -17,7 +17,7 @@
 
 > verified configuration via pinging IP and domain names
 
-*wks01-hazel
+* wks01-hazel
 
 > wks01-hazel set hostname to wks01-hazel
 
