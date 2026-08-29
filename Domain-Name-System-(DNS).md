@@ -2,3 +2,6 @@ DNS is a hierarchical translation service that maps human-readable addresses to 
 
 This process might seem a bit over-complicated, but without this process the internet wouldn't exist as it is today. You would have to memorize every single IP address, almost like trying to remember the phone number of everyone you've ever met without a phonebook. 
 
+     China, C. R., & Goodwin, M. (2025, November 4). What is DNS (Domain Name System)? IBM. 
+
+          https://www.ibm.com/think/topics/dns 
