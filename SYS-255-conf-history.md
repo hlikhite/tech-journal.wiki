@@ -1,4 +1,4 @@
-# 8/28/26 Lab 01
+## 8/28/26 Lab 01
 
 * fw01-hazel
 > fw01-hazel (10.0.17.105/24) connected from 0/0 to the upstream gateway (10.0.17.2/24).
