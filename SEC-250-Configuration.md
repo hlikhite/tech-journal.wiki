@@ -1,0 +1,1 @@
+This wiki section exists as a documentation of my configuration in SYS-250 at Champlain College.
