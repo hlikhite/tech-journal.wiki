@@ -1,1 +1,0 @@
-This wiki section exists as a documentation of my labs in SYS-250 at Champlain College.
