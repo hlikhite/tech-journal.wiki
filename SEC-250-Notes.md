@@ -1,0 +1,1 @@
+This wiki section exists as a documentation of my notes and thoughts in SEC-250 at Champlain College.
