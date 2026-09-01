@@ -1,3 +1,5 @@
+This wiki section exists as a documentation of my lab configuration in SYS-255 at Champlain College.
+
 ## 8/28/26 Lab 01
 
 * fw01-hazel
