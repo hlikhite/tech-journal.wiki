@@ -1,0 +1,1 @@
+This wiki section exists as a documentation of my notes in NET-215 at Champlain College.
