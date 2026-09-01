@@ -1,0 +1,1 @@
+This wiki section exists as a documentation of my notes in SYS-255 at Champlain College.
