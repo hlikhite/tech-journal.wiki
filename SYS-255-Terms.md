@@ -1,4 +1,4 @@
-This wiki section exists as a documentation of my terms in SYS-250 at Champlain College.
+This wiki section exists as a documentation of my terms in SYS-255 at Champlain College.
 
 ## 8/28/26 Lab01 Terms
 ### Traceroute
