@@ -2,6 +2,8 @@ This wiki section exists as a documentation of my labs in SEC-250 at Champlain C
 
 ### 1.3 - Create a Tech Journal
 
+**9/1/26**
+
 * In this lab I learned how to create a tech-journal for SEC-250.
 
 * I found the provided tech journal examples very helpful. 
