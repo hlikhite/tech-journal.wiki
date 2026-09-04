@@ -3,6 +3,7 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 ## 8/28/26 Lab 01
 
 * fw01-hazel
+
 > fw01-hazel (10.0.17.105/24) connected from 0/0 to the upstream gateway (10.0.17.2/24).
 
 > fw01-hazel (10.0.5.2/24) connected from 0/1 to my LAN.
@@ -28,4 +29,51 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 > set static IP (10.0.5.100/24), default gateway (10.0.5.2/24), and DNS (10.0.5.2/24) on wks01-hazel
 
 > verified configuration via ping, tracert, nslookup, ipconfig /all
+
+## 9/3/26 Lab 02
+
+* ad01-hazel
+
+> set new administrator password
+
+> changed network configuration
+
+> network set to private
+
+> set time to UTC-5:00
+
+> set hostname
+
+> installed Active Directory Domain Services on server manager
+
+> restarted destination server
+
+> promote ad01-hazel to domain controller
+
+> create forest hazel.local
+
+> set DSRM password
+
+> used DNS manager forward lookup in server manager to add new host with fw01-hazel ip and associated PTR
+
+> added new reverse primary lookup zone in server manager for 10.0.5.0/24 network
+
+> applied new PTR by unchecking and checking update PTR under fw01 under hazel.local to create fw01-hazel and ad01-hazel in reverse lookup zone
+
+> created domain user hazel.likhite-adm
+
+> added hazel.likhite-adm to domain admins group
+
+> created regular ad user hazel.likhite 
+
+> added user descriptions to both users
+
+
+* wks01-hazel
+
+> set DNS to ad01-hazel
+
+> add wks01-hazel to hazel.local under system properties 
+
+> signed in as other user hazel.likhite@hazel (regular AD user hazel.likhite)
 
