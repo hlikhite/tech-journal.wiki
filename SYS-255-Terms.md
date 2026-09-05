@@ -20,21 +20,24 @@ Pfsense is an open-source software built for FreeBSD. It was created by Netgate 
 
 
 
-     Unleashing the Power of pfSense: Benefits and Uses for Networking Excellence. (2025, January 26). 
-
-          techexpress systems. https://techexpress.ca/ 
-
-          unleashing-the-power-of-pfsense-benefits-and-uses-for-networking-excellence/ 
-
-    Netgate Documentation. (n.d.). Netgate docs. Retrieved August 28, 2026, from 
-
-         https://docs.netgate.com/pfsense/en/latest/general/index.html 
-
     Complete OS Guide: pfSense How It Works, Orientation and Curiosities. (2025, September 4). 
 
          linuxmind.dev. https://linuxmind.dev/2025/09/04/ 
 
          complete-os-guide-pfsense-how-it-works-orientation-and-curiosities/ 
+
+    Netgate Documentation. (n.d.). Netgate docs. Retrieved August 28, 2026, from 
+
+         https://docs.netgate.com/pfsense/en/latest/general/index.html 
+
+    Unleashing the Power of pfSense: Benefits and Uses for Networking Excellence. (2025, January 26). 
+
+         techexpress systems. https://techexpress.ca/ 
+
+         unleashing-the-power-of-pfsense-benefits-and-uses-for-networking-excellence/ 
+
+
+    
 
 ### Domain Name System (DNS)
 
@@ -45,3 +48,52 @@ This process might seem a bit over-complicated, but without this process the int
      China, C. R., & Goodwin, M. (2025, November 4). What is DNS (Domain Name System)? IBM. 
 
           https://www.ibm.com/think/topics/dns 
+
+
+## 9/5/26 Lab02 Terms
+### DNS Zones
+
+There are two types of DNS Lookup Zones: Forward and Reverse. Forward Lookup Zones map domain names to IP addresses and Reverse Lookup Zones map IP addresses to domain names. You can utilize this feature in a local or wide area network to set up naming schemes for different devices in order to easily connect to them by their hostname. The forward and reverse lookup zones rely on A and PTR records that can be configured within a custom DNS server or a network's Active Directory.
+
+
+     ITU Online IT Training. (2026, May 30). DNS Forward Lookup Zones: How They Work and Configuration 
+
+          Tips. ITU. https://www.ituonline.com/blogs/ 
+
+          dns-forward-lookup-zones-how-they-work-and-configuration-tips/ 
+
+     Kardashevsky, C. (2026, May 3). Active Directory Integrated DNS Zones: Explained. TheITBros.com. 
+
+          https://theitbros.com/active-directory-integrated-dns-zone/ 
+
+     Microsoft. (2025, March 24). DNS zones. Microsoft. https://learn.microsoft.com/en-us/windows-server/ 
+
+          networking/dns/zone-types 
+
+### Domain Controller
+
+Domain Controllers are servers used to handle authentication and authorization requests from devices, users, and groups within an Active Directory forest and domain. This is especially helpful for large organizations that have multiple physical locations within a wide area network because all the domain information contained in the Active Directory, like user account names and passwords, is duplicated from Domain Controller to Domain Controller across each local network in the wide area network.
+
+     Szentgyorgyi-Siklosi, A. (2025, April 2). What is a Domain Controller? A Complete Guide. Lepide. 
+
+          https://www.lepide.com/blog/what-is-a-domain-controller/ 
+
+     The Windows Club. (2025, October 17). How to configure Domain Controller in Windows Server step by 
+
+          step. https://www.thewindowsclub.com/configure-domain-controller-in-windows-server 
+
+### Domain Admin
+
+A Domain Admin is a highly-privileged user that can make changes across a domain. This is particularly useful for large organizations with multiple physical locations because unlike a local administrator, a domain administrator can make changes to different local area networks in the wide area network without traveling to the physical location. Because domain administrators have so much power, the best practice is to only grant Domain Admin user accounts to people who require the privilege to do their job. If a bad actor were to get control of the account they could cause catastrophic damage. 
+
+     Altun, S. T. (2026, March 30). What is a Domain Admin? Forestall. https://forestall.io/ 
+
+          identity-glossary/what-is-a-domain-admin 
+
+     Danielson, L. (2026, March 24). What are Domain Admin Groups? Huntress. https://www.huntress.com/ 
+
+          cybersecurity-101/topic/domain-admin-groups 
+
+     Dot Com Technologies. (2026, May 2). Local Admin vs. Domain Admin: What's the Difference and Why It 
+
+          Matters. https://www.dotcomtek.com/it-guides/local-admin-vs-domain-admin/ 
