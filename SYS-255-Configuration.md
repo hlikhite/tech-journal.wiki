@@ -81,9 +81,11 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 * dhcp01-hazel
 
+> password recovery using rw init=/bin/sh
+
 > set network address, default gateway, DNS server, search domain, and hostname
 
-> created privileged user and added to 'wheel' group
+> created user and added to 'wheel' group
 
 * ad01-hazel
 
