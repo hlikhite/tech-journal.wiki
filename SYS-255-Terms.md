@@ -97,3 +97,29 @@ A Domain Admin is a highly-privileged user that can make changes across a domain
      Dot Com Technologies. (2026, May 2). Local Admin vs. Domain Admin: What's the Difference and Why It 
 
           Matters. https://www.dotcomtek.com/it-guides/local-admin-vs-domain-admin/ 
+
+## 8/28/26 Lab03 Terms
+
+### Man
+
+Man is a linux command used to access the manual pages of different commands, configuration files, formats, functions, software, and more. Each man page is created by the developer of the tool, which makes the page often an incredibly accurate and reliable source of information. The most common use case for the manual is to check what a command does and any flags you can add to the command to modify it. For example, ‘man grep’ would open the command grep’s man page.
+
+     GeeksForGeeks. (2025, July 12). How to Read Manual Pages in Linux | man Command. 
+
+          https://www.geeksforgeeks.org/linux-unix/man-command-in-linux-with-examples/ 
+
+### Grep
+
+Grep is a linux command used to filter out all but lines that contain a specific matching pattern or phrase from something like a file or another command’s output, similar to using ctrl+F to search a webpage. Without the existence of grep, any long piece of data would be nearly impossible to read inside the terminal, or at least a major headache. Instead you can pipe a file or command into grep and it will print out only the lines related to the search term.
+
+     GeeksForGeeks. (2025, November 3). grep command in Unix/Linux. https://www.geeksforgeeks.org/ 
+
+          linux-unix/grep-command-in-unixlinux/ 
+
+### Journalctl
+
+Journalctl is a linux command to view and analyze kernel messages, boot logs, system services, and application logs. Journalctl is most commonly used when troubleshooting to investigate where the root of an error, like a driver incompatibility, is occurring. For example, let's say I wanted to look at Journalctl’s log output to investigate why my wifi card isn’t working. I can filter the output of journalctl by piping it into grep to only print lines related to my wifi card (wlp4s0) with the command ‘journalctl | grep wlp4s0’. Then I can read over the logs directly associated with the device to investigate the issue.
+
+     GeeksForGeeks. (2026, May 2). journalctl Command in Linux. https://www.geeksforgeeks.org/linux-unix/ 
+
+          journalctl-command-in-linux-with-examples/ 
