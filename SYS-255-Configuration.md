@@ -77,3 +77,14 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > signed in as other user hazel.likhite@hazel (regular AD user hazel.likhite)
 
+## 9/12/26 Lab 03
+
+* dhcp01-hazel
+
+> set network address, default gateway, DNS server, search domain, and hostname
+
+> created privileged user and added to 'wheel' group
+
+* ad01-hazel
+
+> added A and PTR record to AD for dhcp01-hazel resolution
