@@ -90,3 +90,32 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 * ad01-hazel
 
 > added A and PTR record to AD for dhcp01-hazel resolution
+
+## 9/18/26 Lab 04
+
+* dhcp01-hazel
+
+> installed dhcp-server
+
+> copied /etc/dhcp/dhcpd.conf to /etc/dhcp/dhcpd.conf.bak
+
+> appended to dhcpd.config 
+
+       subnet 10.0.5.0 netmask 255.255.255.0 {
+              option routers 10.0.5.2;
+              option subnet-mask 255.255.255.0;
+              option domain-name "hazel.local";
+              option domain-name-servers 10.0.5.5;
+              range 10.0.5.101 10.0.5.125;
+       }
+> restarted dhcpd service with systemctl
+
+> enabled dhcpd on system boot
+
+       
+       
+       
+
+
+
+
