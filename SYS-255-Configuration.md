@@ -99,7 +99,7 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > copied /etc/dhcp/dhcpd.conf to /etc/dhcp/dhcpd.conf.bak
 
-> appended to dhcpd.config 
+> appended DHCP network configuration to dhcpd.conf
 
        subnet 10.0.5.0 netmask 255.255.255.0 {
               option routers 10.0.5.2;
@@ -112,7 +112,22 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > enabled dhcpd on system boot
 
-       
+> added DHCP service to firewalld permanently 
+
+> appended DHCP lease times to dhcpd.conf
+
+              default-lease-time 3600;
+              max-lease-time 14400;
+
+> restarted dhcpd and confirmed dhcpd service status with systemctl
+
+
+** wks01-hazel
+
+
+> enabled DHCP to receive IPv4 address from dhcp01-hazel
+
+
        
        
 
