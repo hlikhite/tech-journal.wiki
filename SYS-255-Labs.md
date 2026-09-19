@@ -52,3 +52,9 @@ In this lab I installed and configured my Rocky Linux DHCP server (dhcp01-hazel)
 **Troubleshooting:**
 
 I did not encounter any issues during this lab.
+
+[[SYS-255-Configuration]]
+
+[[SYS-255-Terms]]
+
+[[SYS-255-Notes]]
