@@ -29,7 +29,7 @@ The day after this lab was assigned, I received an email from a classmate asking
 
 ## 9/13/26 Lab 03 | Linux
 
-Synopsis: In this lab I added my DHCP server (dhcp01-hazel) to my network. I added a hostname, static IPv4 address, default gateway, DNS server, and search domain. Then I added an A and PTR record for the DHCP server on my Active Directory (ad01-hazel) to allow for forward and reverse lookups of it by hostname on the local network.
+In this lab I added my Rocky Linux DHCP server (dhcp01-hazel) to my network. I added a hostname, static IPv4 address, default gateway, DNS server, and search domain. Then I added an A and PTR record for the DHCP server on my Active Directory (ad01-hazel) to allow for forward and reverse lookups of it by hostname on the local network.
 
 Troubleshooting: The password for root was not updated on proxmox. To reset the root password, I changed the boot parameters by pressing ‘e’ in the GRUB bootloader and appending ‘rw init-/bin/sh’. Then I changed the password once the OS booted using the passwd command. 
 
@@ -44,3 +44,11 @@ Troubleshooting: The password for root was not updated on proxmox. To reset the 
 
 [[SYS-255-Notes]]
 
+
+## 9/18/26 Lab 04 | DHCP
+
+In this lab I installed and configured my Rocky Linux DHCP server (dhcp01-hazel) to provide IP addresses for end devices on my network. I installed the dhcp-server package, enabled the dhcpd service, then added the dhcp service to firewalld to allow incoming DHCP broadcasts. I modified the dhcpd configuration to provide end devices with an IPv4 address within an assigned address range, the subnet mask, default gateway, domain, DNS server, and a one hour default lease duration with a maximum four hour lease.
+
+**Troubleshooting:**
+
+I did not encounter any issues during this lab.
