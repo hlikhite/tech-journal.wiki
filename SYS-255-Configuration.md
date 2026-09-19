@@ -122,7 +122,7 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 > restarted dhcpd and confirmed dhcpd service status with systemctl
 
 
-** wks01-hazel
+* wks01-hazel
 
 
 > enabled DHCP to receive IPv4 address from dhcp01-hazel
