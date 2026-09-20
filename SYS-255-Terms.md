@@ -155,18 +155,24 @@ Journalctl is a Linux command to view and analyze kernel messages, boot logs, sy
 The DHCP renewal process is the process of ending an existing DHCP lease early, then requesting a new one. You may do this after changing your DHCP server configuration, or during troubleshooting if you are trying to rule out problems that could be associated with a host’s current IP address
 
 In Windows, you would do this with the commands:
-
-	ipconfig /release
-	ipconfig /renew
+```cmd
+ipconfig /release
+```
+```cmd
+ipconfig /renew
+```
 
 In Linux the command varies package-to-package:
 
-	sudo dhclient -r interface && sudo dhclient interface
-
-	sudo dhcpcd -k interface && sudo dhcpcd -n interface
-
-	sudo nmcli device disconnect interface && sudo nmcli device connect interface
-
+```bash
+sudo dhclient -r interface && sudo dhclient interface
+```
+```bash
+sudo dhcpcd -k interface && sudo dhcpcd -n interface
+```
+```bash
+sudo nmcli device disconnect interface && sudo nmcli device connect interface
+```
 ***
 
      
