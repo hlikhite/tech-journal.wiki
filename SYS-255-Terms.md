@@ -150,7 +150,7 @@ Journalctl is a Linux command to view and analyze kernel messages, boot logs, sy
 
           how-dora-works/ 
 
-## DHCP Renewal
+### DHCP Renewal
 
 The DHCP renewal process is the process of ending an existing DHCP lease early, then requesting a new one. You may do this after changing your DHCP server configuration, or during troubleshooting if you are trying to rule out problems that could be associated with a host’s current IP address
 
