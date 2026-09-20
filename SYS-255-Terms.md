@@ -123,3 +123,67 @@ Journalctl is a Linux command to view and analyze kernel messages, boot logs, sy
      GeeksForGeeks. (2026, May 2). journalctl Command in Linux. https://www.geeksforgeeks.org/linux-unix/ 
 
           journalctl-command-in-linux-with-examples/ 
+
+## 8/28/26 Lab04 Terms
+
+### DORA
+
+**DORA** is the four-step order of communication used in DHCP when a device requests an IP address on a network.
+
+**Discover**
+    • When a client joins a network, it will send out a DHCP Discover broadcast packet over port 68 to find and request an IP address from the DHCP server (or servers). The client will include information like the message type (discover), a transaction ID, its MAC address, hostname, operating system, and parameters to specify what other information it needs (subnet mask, default gateway, DNS, domain name, etc.)
+
+**Offer**
+    • After the Discover broadcast is received by a DHCP server, it will select the next open IP address from a predefined range, and send back a DHCP Offer packet over port 67 to the MAC address of the client. The DHCP server will include information like the message type (offer), the transaction ID, its own MAC and IP addresses, the offered IP address and lease duration, the requested parameters (subnet mask, default gateway, etc.)
+
+**Request**
+    • When the client receives a DHCP Offer, in order to accept the offered address and lease duration, it will send all DHCP servers a DHCP Request broadcast over port 68 to confirm the selected lease. The client will include information like the message type (request), the transaction ID, the client’s MAC address, the offered IP address and lease duration, the client’s hostname, and the accepted DHCP server’s IP address
+
+**Acknowledgement**
+    • After receiving the confirmation from the client, the DHCP server  whose lease was accepted will send a DHCPACK packet to the client over port 67 to acknowledge that it received the acceptance and reserved the IP address for that device. The packet will include information like the message type (ack), the transaction ID, and reiterate information like the server’s IP address, the client’s lease duration, and the requested parameters.
+
+     GeeksForGeeks. (2026, April 29). Dynamic Host Configuration Protocol (DHCP). 
+
+          https://www.geeksforgeeks.org/computer-networks/dynamic-host-configuration-protocol-dhcp/ 
+
+     GeeksForGeeks. (2025, July 23). How DORA Works? https://www.geeksforgeeks.org/computer-networks/ 
+
+          how-dora-works/ 
+
+## DHCP Renewal
+
+The DHCP renewal process is the process of ending an existing DHCP lease early, then requesting a new one. You may do this after changing your DHCP server configuration, or during troubleshooting if you are trying to rule out problems that could be associated with a host’s current IP address
+
+In Windows, you would do this with the commands:
+
+	ipconfig /release
+	ipconfig /renew
+
+In Linux the command varies package-to-package:
+
+	sudo dhclient -r interface && sudo dhclient interface
+
+	sudo dhcpcd -k interface && sudo dhcpcd -n interface
+
+	sudo nmcli device disconnect interface && sudo nmcli device connect interface
+
+***
+
+     
+     Buzdar, B. (n.d.). How to Release and Renew a DHCP Lease in Windows. FAQforge. Retrieved September 
+
+          19, 2026, from https://www.faqforge.com/windows/release-renew-dhcp-lease-windows/ 
+
+     LinuxVox. (n.d.). Linux Renew DHCP Lease: A Comprehensive Guide. Retrieved September 7, 2026, from 
+
+          https://linuxvox.com/blog/linux-renew-dhcp-lease/#using-nmcli 
+
+### DHCP Reservation
+
+A DHCP reservation is a configuration added to your DHCP server to reserve an IP address for assignment to one particular device’s MAC address. Whenever that device comes onto the network, it will be assigned that specific IP address. No other device will be assigned the IP address.
+
+This term stuck out to me because it seems like it would be susceptible to a MAC spoofing attack. If someone got access to the network, they could read the DHCP traffic, discover the reservation, and try spoofing the MAC address of the device with a reserved address in order to get past a firewall.
+
+     Kardashevsky, C. (2026, April 23). How to Create an IP Address Reservation on Windows Server DHCP. 
+
+          TheITBros.com. https://theitbros.com/reserve-ip-address-dhcp/ 
