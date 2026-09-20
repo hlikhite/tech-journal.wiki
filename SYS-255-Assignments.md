@@ -45,7 +45,7 @@ sudo groupadd accounting # to create a group called accounting
 
 And to add a user to the group, I would use the command ```bash sudo usermod -aG groupname username```. For example:
 ```bash
-sudo usermod -aG accounting hazel # to add hazel to the accounting group'
+sudo usermod -aG accounting hazel # to add hazel to the accounting group
 ```
 
 
