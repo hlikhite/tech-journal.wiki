@@ -137,6 +137,8 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > created users alice, bob, and charlie in Accounts
 
+> moved wks01-hazel to SYS255>Computers
+
 > created new group in Groups named custom-desktop and added alice and bob
 
 > create group policy unit named sys255-desktop
