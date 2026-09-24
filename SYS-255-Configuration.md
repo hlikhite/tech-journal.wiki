@@ -127,6 +127,32 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > enabled DHCP to receive IPv4 address from dhcp01-hazel
 
+## 9/24/26 Lab 05
+
+* ad01-hazel
+
+> added new OU SYS255
+
+> added sub-OUs Accounts, Computers, Groups to OU SYS255
+
+> created users alice, bob, and charlie in Accounts
+
+> created new group in Groups named custom-desktop and added alice and bob
+
+> create group policy unit named sys255-desktop
+
+> added custom-desktop group and domain computers to sys255-desktop
+
+> denied applying group policy for domain computers under advanced delegation
+
+> edited sys255-desktop policy under computer-config>policies>administrative>desktop to remove recycling bin
+
+> created new group policy unit named DisableLastLogin, added domain computers, removed administrators
+
+> edited DisableLastLogin policy under user-config>windows>security>local-policy>security-options to remove interactive logon last signed-in
+
+
+
 
        
        
