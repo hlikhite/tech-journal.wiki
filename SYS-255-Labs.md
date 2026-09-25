@@ -58,3 +58,27 @@ I did not encounter any issues during this lab.
 [[SYS-255-Terms]]
 
 [[SYS-255-Notes]]
+
+## 9/25/26 Lab 05 | ADDS and Group Policy
+
+In this lab, I learned about creating group policies in an Active Directory. I created an Organization Unit (OU) for my class (SYS255), then Sub-OUs for Users, Groups, and Computers. I then created and linked Group Policy Objects (GPO) to different OU and sub-OUs to do things like restrict a group's access to the recycling bin or a computer's access to account login history. I applied these different policies to a  user groups containing two of my users, Alice and Bob, and my Windows workstation (wks01-hazel).
+
+**Troubleshooting**
+
+I did not experience any issues in this lab.
+
+**Upcoming Assessment**
+
+On Monday the network I built is going to be wiped clean and I will need to rebuild it by memory within 24 hours as a graded assessment. My plan to prepare for the assessment is:
+* Reset my lab manually before the wipe in order to practice rebuilding my entire network
+* Update my tech-journal with any information worth reviewing from my self-planned practice attempt and the provided lab instructions
+* Get a good night’s sleep
+* 1.5x caffeine consumption on the day of the exam
+
+
+
+[[SYS-255-Configuration]]
+
+[[SYS-255-Terms]]
+
+[[SYS-255-Notes]]
