@@ -75,6 +75,11 @@ On Monday the network I built is going to be wiped clean and I will need to rebu
 * Get a good night’s sleep
 * 1.5x caffeine consumption on the day of the exam
 
+I also built this network topology diagram on SmartDraw to help visualize my network.
+
+<img width="954" height="706" alt="SYS255-Topology-HLIKHITE" src="https://github.com/user-attachments/assets/afb6b310-6443-405e-b3e0-8ac0e1678a54" />
+
+
 
 
 [[SYS-255-Configuration]]
