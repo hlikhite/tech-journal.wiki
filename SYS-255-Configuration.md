@@ -157,7 +157,9 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 ## 9/18/26 Lab 04
 
-** dhcp01-hazel via ssh on ad01-hazel
+* dhcp01-hazel
+
+> ssh on ad01-hazel to dhcp01-hazel
 
 > update repository via sudo dnf update
 
@@ -234,7 +236,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 > edited DisableLastLogin policy under computer-config -> windows-settings -> security-settings -> local-policies -> security-options to enable remove interactive logon last signed-in
 
-*wks01-hazel
+* wks01-hazel
 
 > login as alice to confirm trash can gpo
 
