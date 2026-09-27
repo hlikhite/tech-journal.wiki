@@ -4,13 +4,21 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 * fw01-hazel
 
-> fw01-hazel (10.0.17.105/24) connected from 0/0 to the upstream gateway (10.0.17.2/24).
+> cable fw01-hazel 0/0 to SYS-255-01-WAN 
 
-> fw01-hazel (10.0.5.2/24) connected from 0/1 to my LAN.
+> cable fw01-hazel 0/1 to SYS-255-01-LAN-hazel.likhite 
 
-> No DHCP, IPv6, or HTTP (80)
+> Assign network interfaces and verify MAC addresses
 
-> connected to the pfsense GUI
+> set fw01-hazel interface 0/0 to 10.0.17.105/24 connected to the upstream gateway 10.0.17.2/24
+
+> No VLAN, DHCP, IPv6, or HTTP (80)
+
+> set fw01-hazel interface 0/1 IP to 10.0.5.2/24 connected from 0/1 to my LAN
+
+> No DHCP, DHCPv6, upstream, IPv6, or HTTP (80)
+
+> In pfsense GUI
 
 > added hostname (fw01-hazel), domain (hazel.local), and DNS (8.8.8.8) to fw01-hazel
 
@@ -22,7 +30,9 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 * wks01-hazel
 
-> wks01-hazel set hostname to wks01-hazel
+> cable wks01-hazel to SYS-255-01-LAN-hazel.likhite
+
+> wks01-hazel set hostname to wks01-hazel under file-explorer -> this-pc -> properties -> change-settings -> rename -> wks01-hazel
 
 > created -loc administrative user in lusrmgr.msc
 
@@ -30,21 +40,29 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > verified configuration via ping, tracert, nslookup, ipconfig /all
 
+> connected to fw01-hazel via 10.0.5.2 in browser
+
 ## 9/3/26 Lab 02
 
 * ad01-hazel
 
+> cabled to SYS-255-LAN-hazel.likhite
+
 > set new administrator password
 
-> changed network configuration
+> changed network configuration to 10.0.5.5/24
 
-> network set to private
+> DNS and gateway set to fw01-hazel
+
+> network set to discoverable
 
 > set time to UTC-5:00
 
-> set hostname
+> set hostname to ad01-hazel
 
-> installed Active Directory Domain Services on server manager
+> verified configuration via ping, tracert, nslookup, ipconfig /all
+
+> installed Active Directory Domain Services on server manager manage>add-roles-and-features
 
 > restarted destination server
 
@@ -54,17 +72,29 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > set DSRM password
 
-> used DNS manager forward lookup in server manager to add new host with fw01-hazel ip and associated PTR
+> restart and login as default domain admin
 
-> added new reverse primary lookup zone in server manager for 10.0.5.0/24 network
+> open DNS manager from server manager -> DNS
 
-> applied new PTR by unchecking and checking update PTR under fw01 under hazel.local to create fw01-hazel and ad01-hazel in reverse lookup zone
+> used DNS manager to add forward lookup host (A) in server manager for fw01-hazel under foward-lookup -> hazel.local
 
-> created domain user hazel.likhite-adm
+> select update associated PTR
+
+> FQDN is fw01-hazel.hazel.local 
+
+> added new reverse primary lookup zone in server manager for the 10.0.5.0/24 network
+
+> update PTR records by unchecking and rechecking update PTR checkbox
+
+> verify fw01-hazel and ad01-hazel PTR are in 50.0.10 reverse lookup zone
+
+> go to server manager -> AD DS -> Active Directory Users and Computers
+
+> created domain admin user hazel.likhite-adm under hazel.local
 
 > added hazel.likhite-adm to domain admins group
 
-> created regular ad user hazel.likhite 
+> created regular ad user hazel.likhite under hazel.local
 
 > added user descriptions to both users
 
@@ -73,9 +103,15 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > set DNS to ad01-hazel
 
-> add wks01-hazel to hazel.local under system properties 
+> add wks01-hazel to hazel.local domain under control panel -> system and security -> system -> system properties
+
+> restarted wks01-hazel
 
 > signed in as other user hazel.likhite@hazel (regular AD user hazel.likhite)
+
+> check for wks01-hazel PTR record on ad01-hazel
+
+> test nslookup for hostname-to-ip and ip-to-hostname to verify
 
 ## 9/12/26 Lab 03
 
@@ -95,63 +131,122 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 * dhcp01-hazel
 
-> installed dhcp-server
+> cabled dhcp01-hazel to SYS-255-LAN-hazel.likhite
+
+> opened nmtui 
+
+> set static IPv4 10.0.5.3/24
+
+> set gateway to fw01-hazel
+
+> set DNS ad01-hazel
+
+> set search domain to hazel.local
+
+> set hostname to dhcp01-hazel
+
+> add user hazel 
+
+> added hazel to 'wheel' administrative group
+
+> verify domain resolution by pinging ad01-hazel domain on dhcp01-hazel 
+
+> verify domain resolution by pinging dhcp01-hazel on ad01-hazel
+
+> remote access dhcp01-hazel via ssh on wks01-hazel
+
+## 9/18/26 Lab 04
+
+** dhcp01-hazel via ssh on ad01-hazel
+
+> update repository via sudo dnf update
+
+> installed dhcp-server via sudo dnf install dhcp-server
 
 > copied /etc/dhcp/dhcpd.conf to /etc/dhcp/dhcpd.conf.bak
 
-> appended DHCP network configuration to dhcpd.conf
+> open root shell and appended DHCP network configuration to dhcpd.conf
 
-       subnet 10.0.5.0 netmask 255.255.255.0 {
-              option routers 10.0.5.2;
-              option subnet-mask 255.255.255.0;
-              option domain-name "hazel.local";
-              option domain-name-servers 10.0.5.5;
-              range 10.0.5.101 10.0.5.125;
-       }
-> restarted dhcpd service with systemctl
+```
+subnet 10.0.5.0 netmask 255.255.255.0 {
+          option routers 10.0.5.2;
+          option subnet-mask 255.255.255.0;
+          option domain-name "hazel.local";
+          option domain-name-servers 10.0.5.5;
+          range 10.0.5.101 10.0.5.125;
+} 
+```
+> start dhcpd service with systemctl start dhcpd
 
-> enabled dhcpd on system boot
+> check dhcp service status with systemctl status dhcpd
 
-> added DHCP service to firewalld permanently 
+> enabled dhcpd on system boot with systemctl enable dhcpd
+
+> added dhcp service service to firewalld permanently with firewall-cmd --add --service=dhcp --permanent
+
+> reload dhcp service with firewall-cmd --reload
+
+> verify services list cockpit, dhcp, dhcpv6-client, and ssh with firewall-cmd --list-all
 
 > appended DHCP lease times to dhcpd.conf
 
               default-lease-time 3600;
               max-lease-time 14400;
 
-> restarted dhcpd and confirmed dhcpd service status with systemctl
+> restart dhcpd again and confirmed dhcpd service status
 
 
 * wks01-hazel
 
-
 > enabled DHCP to receive IPv4 address from dhcp01-hazel
+
+> verified configuration with ipconfig /all
 
 ## 9/24/26 Lab 05
 
 * ad01-hazel
 
-> added new OU SYS255
+> added new OU called SYS255 under hazel.local in Active Directory User and Computers
 
-> added sub-OUs Accounts, Computers, Groups to OU SYS255
+> added the sub-OUs Accounts, Computers, Groups to OU SYS255
 
 > created users alice, bob, and charlie in Accounts
 
-> moved wks01-hazel to SYS255>Computers
+> moved wks01-hazel from hazel.local\Computers to OU SYS255\Computers
 
-> created new group in Groups named custom-desktop and added alice and bob
+> created new global security group in SYS-255\Groups named custom-desktop and added alice and bob
 
-> create group policy unit named sys255-desktop
+> create group policy object named sys255-desktop linked to hazel.local\SYS-255 in server-manager -> tools -> group-policy-management
 
-> added custom-desktop group and domain computers to sys255-desktop
+> edit sys-255 computers gpo
 
-> denied applying group policy for domain computers under advanced delegation
+> added custom-desktop group and domain computers to sys255-desktop security filter
 
-> edited sys255-desktop policy under computer-config>policies>administrative>desktop to remove recycling bin
+> removed authenticated users from sys255-desktop security filter
 
-> created new group policy unit named DisableLastLogin, added domain computers, removed administrators
+> check deny group policy for domain computers under advanced -> delegation for sys255-computers gpo
 
-> edited DisableLastLogin policy under user-config>windows>security>local-policy>security-options to remove interactive logon last signed-in
+> edited sys255-desktop policy under user-config -> policies -> administrative -> desktop to remove recycling bin
+
+> created new group policy unit named DisableLastLogin to disable viewing last login
+
+> added domain computers and removed administrators from DisableLastLogin gpo
+
+> edited DisableLastLogin policy under computer-config -> windows-settings -> security-settings -> local-policies -> security-options to enable remove interactive logon last signed-in
+
+*wks01-hazel
+
+> login as alice to confirm trash can gpo
+
+> login as hazel.likhite-adm
+
+> open powershell as an administrator
+
+> update gpo policy for wks01-hazel with gpupdate /force
+
+> checked active gpo policy for wks01-hazel with gpresult /scope computer /r
+
+> logout to verify last user logon is unavailable
 
 
 
