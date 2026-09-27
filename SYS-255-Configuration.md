@@ -118,17 +118,6 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 * dhcp01-hazel
 
 > password recovery using rw init=/bin/sh
-
-> set network address, default gateway, DNS server, search domain, and hostname
-
-> created user and added to 'wheel' group
-
-* ad01-hazel
-
-> added A and PTR record to AD for dhcp01-hazel resolution
-
-## 9/18/26 Lab 04
-
 * dhcp01-hazel
 
 > cabled dhcp01-hazel to SYS-255-LAN-hazel.likhite
@@ -145,6 +134,12 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 
 > set hostname to dhcp01-hazel
 
+> created user and added to 'wheel' group
+
+* ad01-hazel
+
+> added A and PTR record to AD for dhcp01-hazel resolution
+
 > add user hazel 
 
 > added hazel to 'wheel' administrative group
@@ -152,8 +147,6 @@ This wiki section exists as a documentation of my lab configuration in SYS-255 a
 > verify domain resolution by pinging ad01-hazel domain on dhcp01-hazel 
 
 > verify domain resolution by pinging dhcp01-hazel on ad01-hazel
-
-> remote access dhcp01-hazel via ssh on wks01-hazel
 
 ## 9/18/26 Lab 04
 
