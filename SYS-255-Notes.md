@@ -9,7 +9,7 @@ Step 0:
 > Snapshot ALL devices
 
 
-### Step 1: Step up Firewall/Router FW01-HAZEL
+### Step 1: Setup Firewall/Router FW01-HAZEL
 
 > cable fw01-hazel 0/0 to SYS-255-01-WAN 
 
@@ -64,7 +64,7 @@ Step 0:
 > verify connection to the internet by pinging IPs and domain names on both fw01-hazel and ad01-hazel
 
 
-### Step 4: Set up AD DS
+### Step 4: Setup AD DS
 
 > install Active Directory Domain Services on server manager -> manage -> add-roles-and-features
 
@@ -105,7 +105,7 @@ Step 0:
 > added user descriptions to both users
 
 
-### Step 5: Set up DHCP01
+### Step 5: Setup DHCP01
 
 > cable dhcp01-hazel to SYS-255-LAN-hazel.likhite
 
