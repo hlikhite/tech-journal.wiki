@@ -11,7 +11,7 @@ In this lab, I set up a small network in Packet Tracer. It has two VLANs to sepa
 
 In this lab, I configured my Windows Server, Windows Workstation, and Rocky Linux VMs in Proxmox. I configured hostnames, IP addresses, subnet masks, default gateways, and DNS servers on all of the devices. I installed AD DS on my Windows Server and set it up as the domain controller of the forest hlikhite.local. Then I created domain admin and user accounts for myself.
 
-This was a really intuitive lab for me because I have been setting up the exact same devices for my network in [[SYS-255]]. The configuration was almost exactly the same so it took me no time at all to finish setting it up. I main difference is that I didn't get to setup all of my pfSense Firewall/Router in this lab, it was mostly pre-configured. 
+This was a really intuitive lab for me because I have been setting up the exact same devices for my network in [[SYS-255]]. The configuration was almost exactly the same so it took me no time at all to finish setting it up. I think the main difference is that I didn't get to setup all of my pfSense Firewall/Router in this lab, it was mostly pre-configured. 
 
 # Phase 2
 
