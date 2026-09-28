@@ -160,7 +160,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 > enable dhcpd on system boot with systemctl enable dhcpd
 
-> add dhcp service service to firewalld permanently with firewall-cmd --add --service=dhcp --permanent
+> add dhcp service service to firewalld permanently with firewall-cmd --add-service=dhcp --permanent
 
 > reload dhcp service with firewall-cmd --reload
 
