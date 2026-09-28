@@ -19,7 +19,7 @@ This was a really intuitive lab for me because I have been setting up the exact 
 
 In this lab, I learned how to make command alias and function scripts for Powershell. This was a really fun activity and I spent a lot more time on it than was probably intended. I haven't coded in over a year, and I forgot how much I enjoy it. I was given the opportunity to build any function I wanted. Back when I used to use Windows as a daily driver, I found checking hashes to be very time-consuming. I chose to build a script that would check the hash and integrity of the file in one command. It would pull the specified hash-type from a file and check if it the hash result the file was supposed.
 
-It's probably not the most efficient script of all time, but it was my first time making a script for Powershell. My have past experience in Python, so learning the syntax was probably the most difficult part. But it does exactly what I wanted it to do, so I'm proud of it regardless.
+It's probably not the most efficient script of all time, but it was my first time making a script for Powershell. My past experience coding is in Python, so learning the syntax was probably the most difficult part.
 
 ```powershell
 function hashchk([string]$path, [string]$type, [string]$expected) {
