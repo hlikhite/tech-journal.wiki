@@ -36,7 +36,7 @@ Step 0:
 
 > set new administrator password
 
-> changed network configuration to 10.0.5.5/24
+> change network configuration to 10.0.5.5/24
 
 > DNS and gateway set to fw01-hazel
 
