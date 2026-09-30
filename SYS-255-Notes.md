@@ -111,6 +111,8 @@ Step 0:
 
 > recover password using rw init=/bin/sh
 
+> reboot with /sbin/reboot -f
+
 > open nmtui 
 
 > set static IPv4 10.0.5.3/24
