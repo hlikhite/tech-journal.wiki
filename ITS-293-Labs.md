@@ -47,6 +47,7 @@ In this lab, I set up Certificate Authority on my AD Windows Server by installin
 
 ## Lab 5 | DNS
 
-In this lab, I set up DNS Lookup Zones on my AD DS server/domain controller. I added the static addresses for my Firewall/Router, Apache server, and Workstation as hosts in the Forward Lookup Zone, and added
+In this lab, I set up DNS Lookup Zones on my AD DS server/domain controller. I added the static addresses for my Firewall/Router, Apache server, and Workstation as hosts in the Forward Lookup Zone, and created aligning PTR records in the Reverse Lookup Zone. This allows my domain control to resolve host name-address and address-name mappings on my internal network, which other devices can use if they set their DNS to the domain controller. This lab was not difficult because I had already implemented this before in [[SYS-255]].
+
 
 
