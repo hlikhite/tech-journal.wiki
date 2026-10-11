@@ -87,3 +87,25 @@ I also built this network topology diagram on SmartDraw to help visualize my net
 [[SYS-255-Terms]]
 
 [[SYS-255-Notes]]
+
+
+[10/11/26 Lab 06](https://github.com/hlikhite/tech-journal/wiki/SYS-255-Configuration#101126-lab-06)
+
+
+
+## 10/11/26 Lab 06 | Server Core / Remote Administrator Tools
+
+In this lab, I was given a new Windows Server Core VM (fs01-hazel) to act as a file server for SMB file services across my network. I configured the server's network settings and connected the server to my domain before finishing the file services configuration process from my domain controller using RSAT.
+
+After the last lab, my entire network was wiped and I rebuilt it from scratch during my assessment. As a result, I no longer have my original OUs from previous journal entries. I created a new OU called SYS-255 and added the sub-OUs Users, Computers, and Groups. Then I added the standard domain users Alice and Bob, and a group inside the Group sub-OU called Sales-Users. Alice is a member of the Sales-Users group.
+
+My final assignment in this lab was to learn how to create a GPO that maps the \\fs01-hazel\Sales shared folder to drive S:\ and makes it available to users in the Sales-Users group. You can see how I did that in detail under the new [[SYS-255-Assignments]] tab.
+
+
+[[SYS-255-Configuration]]
+
+[[SYS-255-Terms]]
+
+[[SYS-255-Assignments]]
+
+[[SYS-255-Notes]]
