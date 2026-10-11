@@ -99,7 +99,17 @@ In this lab, I was given a new Windows Server Core VM (fs01-hazel) to act as a f
 
 After the last lab, my entire network was wiped and I rebuilt it from scratch during my assessment. As a result, I no longer have my original OUs from previous journal entries. I created a new OU called SYS-255 and added the sub-OUs Users, Computers, and Groups. Then I added the standard domain users Alice and Bob, and a group inside the Group sub-OU called Sales-Users. Alice is a member of the Sales-Users group.
 
-My final assignment in this lab was to learn how to create a GPO that maps the \\fs01-hazel\Sales shared folder to drive S:\ and makes it available to users in the Sales-Users group. You can see how I did that in detail under the new Assignments tab.
+My final assignment in this lab was to learn how to create a GPO that maps the \\fs01-hazel\Sales shared folder to drive S:\ and makes it available to users in the Sales-Users group. Here are the steps I took to do that:
+
+* Enter Group Policy Management on my AD DS server
+* Create new GPO named "Map S:\ to \\FS01\Sales" linked to SYS-255 OU
+* Right click GPO to edit
+* User configuration -> Preferences -> Windows Settings -> Drive Maps
+* Right click to create a new Mapped Drive
+* Selected the action Create to create a new drive under General
+* Set location for new drive to \\fs01-hazel\Sales and drive letter to S under General
+* Enabled Item-level targeting and added the security group HAZEL\Sales-Users
+* Applied New GPO to wks02-hazel by running gpupdate /force
 
 
 [[SYS-255-Configuration]]
@@ -109,3 +119,8 @@ My final assignment in this lab was to learn how to create a GPO that maps the \
 [[SYS-255-Assignments]]
 
 [[SYS-255-Notes]]
+
+
+     WindowsOSHUB. (2024, July 8). Mapping Network Drives (Shared Folders) via Group Policy. 
+
+          https://woshub.com/map-network-drives-shared-folders-gpo/ 
