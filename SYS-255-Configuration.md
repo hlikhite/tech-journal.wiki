@@ -243,6 +243,69 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 > logout to verify last user logon is unavailable
 
+## 10/11/26 Lab 06
+
+* fs01-hazel
+
+> snapshot
+
+> cabled to hazel-LAN
+
+> changed local administrator user default password
+
+> created local administrator user hazel
+
+> changed hostname to fs01-hazel
+
+> joined hazel.local domain
+
+> set network address to static 10.0.5.8/24, DNS, default gateway
+
+* ad02-hazel
+
+> added parent and child features: remote server administration tools -> role administration tools -> file services tools -> file server resource manager tools
+
+> added fs01-hazel to server list under all servers
+
+> added OU SYS-255 with sub-OUs users, computers, groups
+
+> added group sales-users to group sub-OU
+
+> added standard domain users alice and bob to sub-OU users
+
+> added alice to sales-users group
+
+> installed parent and child roles file and storage services -> file server + file server resource manager to fs01-hazel
+
+* fs01-hazel
+
+> ran 'netsh advfirewall firewall set rule group=”Remote File Server Resource Manager Management” new enable=yes' to open firewall for managing file server
+
+* ad02-hazel
+
+> connect to fs01-hazel via files and storage services -> servers -> file server resource manager 
+
+> created SMB quick share 'Sales' on fs01-hazel default location with local path C:\Share\Sales and remote path \\fs01-hazel\Sales
+
+> allow full control to Sales group and no permissions to everyone else
+
+> create GPO under SYS-255 named 'Map S:\\ to FS01\Sales'
+
+> Link GPO to users group
+
+> edit GPO user config -> preferences -> windows setting -> drive maps
+
+> add create new mapped drive
+
+> under general create \\fs01-hazel\Sales drive S with reconnect enabled
+
+> under common enable item level targeting and assign security group target to sales-users group
+
+> update policy on wks02-hazel with gpupdate /force
+
+
+
+
 
 
 
