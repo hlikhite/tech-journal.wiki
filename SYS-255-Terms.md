@@ -193,3 +193,44 @@ This term stuck out to me because it seems like it would be susceptible to a MAC
      Kardashevsky, C. (2026, April 23). How to Create an IP Address Reservation on Windows Server DHCP. 
 
           TheITBros.com. https://theitbros.com/reserve-ip-address-dhcp/ 
+
+
+## 10/11/26 Lab06 Terms
+### Server Message Block (SMB)
+
+Server Message Block is a protocol used to share files and peripherals between different devices over a local network. SMB works by establishing two roles: SMB Server and SMB Client. SMB servers share resources, such as printers, files, and folders, across the network to clients who connect to the server, based on the client’s established access permissions. SMB clients request to connect to those shared resources and make modifications to them. 
+
+
+
+     Microsoft. (n.d.). What is SMB File Sharing for Windows and Windows Server? Retrieved October 11, 
+
+          2026, from https://learn.microsoft.com/en-us/windows-server/storage/file-server/ 
+
+          file-server-smb-overview 
+
+### Server Core
+
+Server Core is an installation of Windows Server that removes most services or features that aren't required for the device to function, including the GUI. This is done to reduce the level of resources the device takes up, and reduce the area-of-attack because there are fewer components available to manipulate. Windows Server Core can still run the majority of Windows Server roles without these services or features, and can be managed locally through the CLI, or remotely from another device with a GUI.
+
+     Microsoft. (n.d.). What is the Server Core installation option in Windows Server? Retrieved October 
+
+          11, 2026, from https://learn.microsoft.com/en-us/windows-server/administration/server-core/ 
+
+          what-is-server-core 
+
+     Raghunathan, P. (2026, July 20). What Is Windows Server Core and How Does It Differ from the Full 
+
+          GUI Version? https://unanswered.io/guide/what-is-windows-server-core 
+
+### Universal Naming Convention (UNC)
+
+UNC is a standardized syntax used in Windows to identify and connect to shared network resources, such as files or printers. The syntax establishes the path from the initial server \\ (e.g. \\CompanyServer) and shared directories \ (e.g. \Department) to the target subdirectories or files (e.g. \\CompanyServer\Department\HR\file.txt).
+
+
+     Letter U Editorial Team. (2024, January 19). Universal Naming Convention (UNC). Network 
+
+          Encyclopedia. https://networkencyclopedia.com/universal-naming-convention-unc/ 
+
+     JASMA. (2026, August 2). Working With the Universal Naming Convention (UNC Path). https://jasma.org/ 
+
+          working-with-the-universal-naming-convention-unc-path.html 
