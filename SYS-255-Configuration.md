@@ -304,13 +304,42 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 > update policy on wks02-hazel with gpupdate /force
 
 
+## 8/28/26 Lab 07 Apache Lab
 
+* web01-hazel
 
+pregame snap
 
+cabled to hazel-LAN
 
+created hazel user and added to wheel group
 
+set hostname to web01-hazel
+
+set ip to 10.0.5.10/24
+
+set gateway to 10.0.5.2
+
+set DNS to 10.0.5.6
+
+set domain to hazel.local
+
+disabled root user in /etc/ssh/sshd_config.d/01-permitrootlogin.conf
+
+update with sudo dnf upgrade
+
+dhcp02-hazel accidentally issued address so web01-hazel has two addresses. removed extra via sudo ip addr del 10.0.5.157/24 dev ens18 && sudo systemctl restart NetworkManager
        
-       
+connect to web01-hazel via ad02-hazel
+
+add HTTP and HTTPS to firewall permanently and reload service via firewall-cmd --add-service=http --add-service=https --permanent && firewall-cmd --reload
+
+install httpd with sudo dnf install httpd
+
+enable and start httpd with systemctl enable httpd && systemctl start httpd
+
+
+
 
 
 
