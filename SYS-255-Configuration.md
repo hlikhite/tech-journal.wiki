@@ -304,7 +304,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 > update policy on wks02-hazel with gpupdate /force
 
 
-## 8/28/26 Lab 07 Apache Lab
+## 8/28/26 Lab 07 
 
 * web01-hazel
 
