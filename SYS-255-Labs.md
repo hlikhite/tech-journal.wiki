@@ -124,3 +124,65 @@ My final assignment in this lab was to learn how to create a GPO that maps the \
      WindowsOSHUB. (2024, July 8). Mapping Network Drives (Shared Folders) via Group Policy. 
 
           https://woshub.com/map-network-drives-shared-folders-gpo/ 
+
+## 10/26/26 Lab 07 | Apache
+In this lab, I configured my new Rocky Linux webserver web01-hazel. Then I installed httpd and set up a back homepage for html and php. Finally, I added web01-hazel to my Active Directory.
+
+Since Active Directory is a Windows domain system, it doesn't natively work with Linux distributions. However, there are a series of libraries that have been developed to enable active directory services on Linux. Here are a list of some of the available libraries to use for compatibility between Linux computers on an AD, and what they do:
+
+```realmd ``` : allows the process of discovering and joining ADs
+
+
+``` samba ``` : facilitates shared file services between Linux and Windows 
+
+
+``` samba-common ``` : required dependencies for Samba libraries, such as configuration files and packages
+
+
+``` oddjob ``` a background service that runs specific tasks with root privileges on behalf of regular users, without giving them root access
+
+
+```oddjob-mkhomedir```: generates new home directories when domain users sign in for the first time
+
+
+```sssd```: handles authentication and user/group lookups against AD. It can also cache credentials so previously logged-in domain users can still sign in if the domain controller is offline
+
+
+```adcli```: enables the ability to alter AD configurations for the machine via bash
+
+
+```samba-common-tools```: more utilities you can add to samba
+
+
+```krb5-workstation```: used to authenticate users and computers. Also used for ticketing services.
+
+
+```openldap-clients```: Allows you to query the AD on Linux 
+
+
+```policycoreutils-python```: SELinux management tools that let the system adjust security policy
+
+Here are some examples of how to install these libraries on different distributions. I will be using the libraries I installed in the lab as an example:
+
+Debian:
+```bash sudo apt install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+
+Red-hat:
+```bash sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+
+Python: 
+```bash sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+
+Here is an example of how to add your Rocky linux server to an AD
+
+```bash 
+sudo realm join --user=your-domain-admin-username@YOURDOMAIN.LOCAL YOURDOMAIN.LOCAL
+# EXAMPLE: sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
+```
+
+
+Note: You must have the domain address UPPERCASE or it will not resolve
+
+
+
+ 
