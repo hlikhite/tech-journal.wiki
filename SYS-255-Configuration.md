@@ -308,36 +308,43 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 * web01-hazel
 
-pregame snap
+> pregame snap
 
-cabled to hazel-LAN
+> cabled to hazel-LAN
 
-created hazel user and added to wheel group
+> created hazel user and added to wheel group
 
-set hostname to web01-hazel
+> set hostname to web01-hazel
 
-set ip to 10.0.5.10/24
+> set ip to 10.0.5.10/24
 
-set gateway to 10.0.5.2
+> set gateway to 10.0.5.2
 
-set DNS to 10.0.5.6
+> set DNS to 10.0.5.6
 
-set domain to hazel.local
+> set domain to hazel.local
 
-disabled root user in /etc/ssh/sshd_config.d/01-permitrootlogin.conf
+> disabled root user in /etc/ssh/sshd_config.d/01-permitrootlogin.conf
 
-update with sudo dnf upgrade
+> update with sudo dnf upgrade
 
-dhcp02-hazel accidentally issued address so web01-hazel has two addresses. removed extra via sudo ip addr del 10.0.5.157/24 dev ens18 && sudo systemctl restart NetworkManager
+> dhcp02-hazel accidentally issued address so web01-hazel has two addresses. removed extra via sudo ip addr del 10.0.5.157/24 dev ens18 && sudo systemctl restart NetworkManager
        
-connect to web01-hazel via ad02-hazel
+> connect to web01-hazel via ad02-hazel
 
-add HTTP and HTTPS to firewall permanently and reload service via firewall-cmd --add-service=http --add-service=https --permanent && firewall-cmd --reload
+> add HTTP and HTTPS to firewall permanently and reload service via firewall-cmd --add-service=http --add-service=https --permanent && firewall-cmd --reload
 
-install httpd with sudo dnf install httpd
+> install httpd with sudo dnf install httpd
 
-enable and start httpd with systemctl enable httpd && systemctl start httpd
+> enable and start httpd with systemctl enable httpd && systemctl start httpd
 
+> added index.html to /var/www/html/ with welcome message
+
+> installed php with sudo dnf install php
+
+> installed libraries for AD compatibility with sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd
+
+> joined ad via sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
 
 
 
