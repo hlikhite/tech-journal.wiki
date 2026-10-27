@@ -128,7 +128,11 @@ My final assignment in this lab was to learn how to create a GPO that maps the \
 ## 10/26/26 Lab 07 | Apache
 In this lab, I configured my new Rocky Linux webserver web01-hazel. Then I installed httpd and set up a back homepage for html and php. Finally, I added web01-hazel to my Active Directory.
 
-Since Active Directory is a Windows domain system, it doesn't natively work with Linux distributions. However, there are a series of libraries that have been developed to enable active directory services on Linux. Here are a list of some of the available libraries to use for compatibility between Linux computers on an AD, and what they do:
+Since Active Directory is a Windows domain system, it doesn't natively work with Linux distributions. However, there are a series of libraries that have been developed to enable active directory services on Linux. 
+
+### Linux Domain Join
+
+Here are some of the available libraries for compatibility between Linux and Active Directory services:
 
 ```realmd ``` : allows the process of discovering and joining ADs
 
@@ -162,26 +166,129 @@ Since Active Directory is a Windows domain system, it doesn't natively work with
 
 ```policycoreutils-python```: SELinux management tools that let the system adjust security policy
 
-Here are some examples of how to install these libraries on different distributions. I will be using the libraries I installed in the lab as an example:
+Here are some examples of how to install some of these libraries on different Linux distributions:
 
-Debian:
-```bash sudo apt install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+```bash 
+# Debian
+sudo apt install realmd samba samba-common oddjob oddjob-mkhomedir sssd
+```
 
-Red-hat:
-```bash sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+```bash 
+# Red-hat
+sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd
+```
 
-Python: 
-```bash sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd```
+```bash 
+# Python
+sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd
+
+```
 
 Here is an example of how to add your Rocky linux server to an AD
 
 ```bash 
-sudo realm join --user=your-domain-admin-username@YOURDOMAIN.LOCAL YOURDOMAIN.LOCAL
-# EXAMPLE: sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
+sudo realm join --user=your-domain-admin-username@YOURDOMAIN.LOCAL YOURDOMAIN.LOCAL # e.g: sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
+# Note: You must have the domain address UPPERCASE or it will not resolve the domain
 ```
 
+### Apache Installation on Linux in an Active Directory
 
-Note: You must have the domain address UPPERCASE or it will not resolve
+Apache is an open-source web server used to handle HTTP and HTTPS requests from other devices.
+
+To install Apache run the command listed below:
+
+```bash 
+# Debian
+sudo apt install apache2 ufw
+```
+
+```bash 
+# Red-hat
+sudo dnf install httpd
+```
+
+```bash 
+# Python
+sudo yum install httpd
+
+```
+
+After installing Apache, you need to allow HTTP/80 and HTTPS/443 to pass through your firewall. You can do this by entering the commands below:
+
+
+```bash 
+# Red-hat
+firewall-cmd --add-service=http --add-service=https --permanent && firewall-cmd --reload 
+```
+
+```bash 
+# Debian
+sudo ufw allow 'Apache Full' && sudo ufw enable
+```
+Then enable and start the httpd service using
+
+```bash
+# Debian
+sudo systemctl restart apache2 && sudo systemctl enable apache2
+
+# Red-Hat
+systemctl enable httpd && systemctl start httpd
+```
+Verify the web server has started by navigating to the HTTP web server page on a web browser by using the IPv4 address or the hostname:
+
+```http://192.168.X.X```
+
+```http://hostname```  
+
+```http://web01-hazel```
+
+Once the web server is up and running, we can configure our first page. But before we get ahead of ourselves, we must disable the default page we were directed to. Navigate to the welcome configuration file and put a # in front of every line with the command:
+```bash
+sudo nano /etc/httpd/conf.d/welcome.conf
+```  
+Alternatively, you can delete the file by running 
+
+```bash
+sudo rm /etc/httpd/conf.d/welcome.conf #WARNING This will delete the file permanently!!
+```
+Now back to configuring our home page. We need to create a file called index.html in ```/var/www/html/```. To do that lets run
+
+```bash
+sudo nano /var/www/html/index.html # Include of your desired HTML code here!
+```
+To test if it worked navigate back to that same web-server URL from before and you will see your HTML file!
+
+You can do the same process with PHP and an index.php file. Then you just navigate to the same URL + ```/index.php``` (e.g ```http://192.168.X.X/index.php``` or ```http://hostname/index.php```  or ```http://web01-hazel/index.php```)
+
+```bash
+# Installing PHP:
+
+# Debian
+sudo apt install php
+
+# Red-Hat
+sudo dnf install php
+
+# Python
+sudo yum install php
+
+# Remember to restart httpd after installing php with
+
+# Debian
+sudo systemctl restart apache2
+
+# Red-Hat
+sudo systemctl restart httpd
+
+```
+
+[[SYS-255-Configuration]]
+
+[[SYS-255-Terms]]
+
+[[SYS-255-Assignments]]
+
+[[SYS-255-Notes]]
 
 
 
