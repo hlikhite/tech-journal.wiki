@@ -166,7 +166,7 @@ Here are some of the available libraries for compatibility between Linux and Act
 
 ```policycoreutils-python```: SELinux management tools that let the system adjust security policy
 
-Here are some examples of how to install some of these libraries on different Linux distributions:
+Here are some methods to install some of these libraries:
 
 ```bash 
 # Debian
@@ -184,7 +184,7 @@ sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd
 
 ```
 
-Here is an example of how to add your Rocky linux server to an AD
+Here is an example of how to add your Rocky Linux server to an AD
 
 ```bash 
 sudo realm join --user=your-domain-admin-username@YOURDOMAIN.LOCAL YOURDOMAIN.LOCAL # e.g: sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
