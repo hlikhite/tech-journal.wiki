@@ -293,7 +293,7 @@ sudo systemctl restart httpd
 
 ## 11/1/26 Lab 08 | Bash Scripting
 
-In this lab, I made some simple bash scripts on web01-hazel that automate tasks related to nmap and nslookup. I went a little bit beyond the instructions and created a function to install nmap if it is not installed on the device before running the nmap bash script. You can find the bash scripts I wrote for this lab in the [scripts](https://github.com/hlikhite/tech-journal/tree/main/scripts) folder.
+In this lab, I made some simple bash scripts on web01-hazel that automate tasks related to nmap and nslookup. I went a little bit beyond the instructions and created a function to install nmap if it is not installed on the device before running a bash script that requires nmap. You can find the scripts I wrote for this lab in the [scripts](https://github.com/hlikhite/tech-journal/tree/main/scripts) folder.
 
 
 [[SYS-255-Configuration]]
