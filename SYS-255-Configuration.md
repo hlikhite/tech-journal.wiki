@@ -304,7 +304,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 > update policy on wks02-hazel with gpupdate /force
 
 
-## 8/28/26 Lab 07 
+## 10/26/26 Lab 07 
 
 * web01-hazel
 
@@ -346,7 +346,13 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 > joined ad via sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
 
+## 11/1/26 Lab 08
 
+* web01-hazel
+
+> installed tree with sudo yum install tree
+
+> installed nmap with sudo dnf install nmap
 
 
 
