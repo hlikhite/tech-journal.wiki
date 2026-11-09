@@ -248,3 +248,48 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 ### Topology Goal
 
 <img width="954" height="706" alt="SYS255-Topology-HLIKHITE" src="https://github.com/user-attachments/assets/20f67f4f-8ea8-4b3f-b90e-50fcce1b165d" />
+
+## Week 11 Assessment Prep
+
+Tomorrow I have an assessment where I must rebuild web01 within three hours with blogging software of my choosing. I have chosen to use Hugo because of the themes and modules it offers for quick HTML generation. We are required to automate at least one task in our assessment. As a form of studying, I used three scripts to automate the assessment as a form of studying, which can be found in [scripts](https://github.com/hlikhite/tech-journal/tree/main/scripts). Additionally, I wrote an outline of the steps I must take to rebuild based on the scripts I wrote, along with an outline of the script that I will re-implement in the time-period: the one that installs the webpage and generates the HTML. I plan to build an image gallery as my blog assuming that aligns with the deliverables.
+
+Step 0: Prep Web01-hazel
+> pregame snap
+> cable to hazel-LAN
+> change champuser passwd
+> create hazel user and added to wheel group
+> set hostname to web01-hazel
+> set ip to 10.0.5.10/24
+> set gateway to 10.0.5.2
+> set DNS to 10.0.5.6
+> set domain to hazel.local
+> disable root user with sed -i 's/^PermitRootLogin yes/#&\nPermitRootLogin no/' /etc/ssh/sshd_config.d/01-permitrootlogin.conf systemctl reload ssh
+> if dhcp02-hazel accidentally issued an address to web01-hazel remove via sudo ip addr del 10.0.5.157/24 dev ens18 && sudo systemctl restart NetworkManager
+> verify by pinging 8.8.8.8 + www.champlain.edu
+
+
+Step 1: Join the AD domain
+> connect to web01-hazel via ad02-hazel ssh hazel@web01-hazel
+> installed libraries for AD compatibility with sudo dnf install realmd samba samba-common oddjob oddjob-mkhomedir sssd adcli
+> joined ad via sudo realm join --user=hazel.likhite-adm@HAZEL.LOCAL hazel.local
+> add forward and reverse lookup on ad02-hazel (wipe old one possibly)
+> verify domain join via nslookup
+
+Step 2: httpd services
+> add HTTP and HTTPS to firewall permanently and reload service via firewall-cmd --add-service=http --add-service=https --permanent && firewall-cmd --reload
+> install httpd with sudo dnf install httpd tar
+> enable and start httpd with systemctl enable httpd && systemctl start httpd
+
+Step 3: Hugo Blog automation/outline
+> send over prepped blog images via scp
+> connect to web01-hazel via ad02-hazel ssh hazel.likhite-adm@hazel.[local@web01-hazel](mailto:local@web01-hazel)
+Hugo Automation outline
+> Use curl with -L parameter to download and install hugo https://github.com/gohugoio/hugo/releases/download/v0.169.0/hugo_extended_0.169.0_linux-amd64.tar.gz then pipe to tar xz -C /usr/bin hugo
+> Use curl with -L parameter to download and install gallery module https://github.com/nicokaiser/hugo-theme-gallery/archive/refs/tags/v4.9.3.tar.gz then pipe to tar xz -C themes
+> move data for module mv themes/hugo-theme-gallery-* themes/gallery
+> append gallery module to hugo.toml via echo "theme = 'gallery'" >> hugo.toml
+> append blog name to hugo.toml via sed -i "s/My New Hugo Project/Hazel Blog/" hugo.toml
+> bring content for gallery over via cp -r /home/hazel/memes /home/hazel/animals content/
+> add titles via echo '{"title":"Memes"}' > content/memes/index.md && echo '{"title":"Animals"}' > content/animals/index.md
+> build site via hugo -d /var/www/html
+> set apache perms via restorecon -R /var/www/html
