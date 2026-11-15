@@ -354,6 +354,14 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 > installed nmap with sudo dnf install nmap
 
+## 11/14/26 Lab 09
+
+This lab takes place after my assessment. The assessment changes are documented by the HugoBlog.sh, JoinAD-Redhat.sh, and SetupAssessment.sh bash scripts in this repository. They were run on the new blog01-hazel. web01-hazel is gone.
+
+* ad02-hazel
+
+> created user charlie in the new badpeople group with command(s) New-ADUser charlie; New-ADGroup badpeople; Add-ADGroupMember badpeople charlie
+
 
 
 
